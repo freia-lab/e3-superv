@@ -563,6 +563,23 @@
                   </color>
                 </deselected_color>
               </tab>
+              <tab>
+                <name>ioc41-smbv100a</name>
+                <file>../../freia-symbols/display-builder/linstat/linStatProc.bob</file>
+                <macros>
+                  <IOC>ioc41-smbv100a</IOC>
+                  <modName>smbv100a</modName>
+                </macros>
+                <group_name></group_name>
+                <selected_color>
+                  <color red="236" green="236" blue="236">
+                  </color>
+                </selected_color>
+                <deselected_color>
+                  <color red="200" green="200" blue="200">
+                  </color>
+                </deselected_color>
+              </tab>
             </tabs>
             <x>10</x>
             <y>10</y>
@@ -1482,5 +1499,6 @@
     </tabs>
     <width>1250</width>
     <height>850</height>
+    <active_tab>3</active_tab>
   </widget>
 </display>
