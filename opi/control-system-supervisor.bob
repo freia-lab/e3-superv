@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2025-11-28 16:44:51 by marek-->
 <display version="2.0.0">
   <name>supervisor</name>
   <width>1500</width>
@@ -142,6 +141,5 @@
     <y>80</y>
     <width>1490</width>
     <height>890</height>
-    <active_tab>6</active_tab>
   </widget>
 </display>
