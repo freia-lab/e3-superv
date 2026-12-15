@@ -8,10 +8,8 @@ record(longin, "$(P):$(PART):dskPercent")
   field(HIGH, "$(HI)")
   field(HIHI, "$(HH)")
   field(HYST, "2")
-  field(SCAN, "10 second")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskPercent.$(CHAN) INTEGER: 100 i")
   info (autosaveFields, "HIGH HIHI") 
 }
@@ -25,9 +23,8 @@ record(longin, "$(P):$(PART):dskPercentNode")
   field(HIGH, "$(HI)")
   field(HIHI, "$(HH)")
   field(EGU, "%")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskPercentNode.$(CHAN) INTEGER: 100 i")
 }
 
@@ -35,9 +32,8 @@ record(longin, "$(P):$(PART):dskTotal")
 {
   field(DESC, "Total size of the disk/partion (kBytes)")
   field(EGU, "kB")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskTotal.$(CHAN) INTEGER: 100 i")
 }
 
@@ -45,9 +41,8 @@ record(longin, "$(P):$(PART):dskAvail")
 {
   field(DESC, "Available space on the disk.")
   field(EGU, "kB")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskAvail.$(CHAN) INTEGER: 100 i")
 }
 
@@ -55,27 +50,24 @@ record(longin, "$(P):$(PART):dskUsed")
 {
   field(DESC, "Used space on the disk.")
   field(EGU, "kB")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskUsed.$(CHAN) INTEGER: 100 i")
 }
 
 record(stringin, "$(P):$(PART):dskPath")
 {
   field(DESC, "Path where the disk is mounted.")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskPath.$(CHAN) STRING: 100 s")
 }
 
 record(stringin, "$(P):$(PART):dskDevice")
 {
   field(DESC, "Path of the device for the partition")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)dskDevice.$(CHAN) STRING: 100 s")
 }
 

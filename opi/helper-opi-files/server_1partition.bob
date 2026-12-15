@@ -791,20 +791,4 @@
       </color>
     </border_color>
   </widget>
-  <widget type="bool_button" version="2.0.0">
-    <name>Boolean Button</name>
-    <pv_name>$(P):SNMP:Disable</pv_name>
-    <x>870</x>
-    <y>14</y>
-    <width>120</width>
-    <off_color>
-      <color name="LED-RED-OFF" red="110" green="101" blue="90">
-      </color>
-    </off_color>
-    <on_color>
-      <color name="LED-RED-ON" red="255" green="60" blue="46">
-      </color>
-    </on_color>
-    <labels_from_pv>true</labels_from_pv>
-  </widget>
 </display>

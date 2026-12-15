@@ -1,19 +1,8 @@
-record(bo, "$(P):SNMP:Disable")
-{
-  field(DESC, "Disable SNMP scan")
-  field(ONAM, "Disabled")
-  field(ZNAM, "Enabled")
-  field(OSV, "MINOR")
-  info (autosaveFields, "VAL")
-  field (PINI, "YES")
-}
-
 record(waveform, "$(P):System:Descr")
 {
   field(DESC, "System description")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) sysDescr.0 STRING: 250 s")
   field(NELM, "100")
   field(FTVL, "STRING")
@@ -23,27 +12,24 @@ record(waveform, "$(P):System:Descr")
 record(stringin, "$(P):System:Name")
 {
   field(DESC, "System name")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) sysName.0 STRING: 100 s")
 }
 
 record(stringin, "$(P):System:Date")
 {
   field(DESC, "System date")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) hrSystemDate.0 STRING: 100 s")
 }
 
 record(stringin, "$(P):System:upTime")
 {
   field(DESC, "System up-time")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(HR)hrSystemUptime.0 ) 100 s")
 }
 
@@ -51,9 +37,8 @@ record(longin, "$(P):System:upTime-ticks")
 {
   field(DESC, "System up-time.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) sysUpTimeInstance ( 100 i")
 }
 
@@ -61,9 +46,8 @@ record(longin, "$(P):System:numUsers")
 {
   field(DESC, "System - number of users logged in")
   field(EGU, "")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) hrSystemNumUsers.0 Gauge32: 100 i")
 }
 
@@ -71,9 +55,8 @@ record(longin, "$(P):System:numProcesses")
 {
   field(DESC, "System - number of processes")
   field(EGU, "")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) hrSystemProcesses.0 Gauge32: 100 i")
 }
 
@@ -81,9 +64,8 @@ record(longin, "$(P):LoadAvg:1min")
 {
   field(DESC, "The 1 minute load average.")
   field(EGU, "%")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)laLoadInt.1 INTEGER: 100 i")
 }
 
@@ -91,9 +73,8 @@ record(longin, "$(P):LoadAvg:5min")
 {
   field(DESC, "The 5 minute load average.")
   field(EGU, "%")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)laLoadInt.2 INTEGER: 100 i")
 }
 
@@ -101,9 +82,8 @@ record(longin, "$(P):LoadAvg:15min")
 {
   field(DESC, "The 15 minute load average.")
   field(EGU, "%")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)laLoadInt.3 INTEGER: 100 i")
 }
 
@@ -111,9 +91,8 @@ record(longin, "$(P):CpuRaw:User")
 {
   field(DESC, "Time spent processing user-level code.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawUser.0 Counter32: 100 i")
 }
 
@@ -126,9 +105,8 @@ record(longin, "$(P):Cpu:User")
   field(HSV, "MINOR")
   field(HIGH, "50")
   field(HIHI, "90")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuUser.0 INTEGER: 100 i")
   info (autosaveFields, "HIGH HIHI") 
 }
@@ -138,9 +116,8 @@ record(longin, "$(P):CpuRaw:Nice")
 {
   field(DESC, "Time spent processing reduced-prio code.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawNice.0 Counter32: 100 i")
 }
 
@@ -148,9 +125,8 @@ record(longin, "$(P):CpuRaw:System")
 {
   field(DESC, "Time spent processing system-level code.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawSystem.0 Counter32: 100 i")
 }
 
@@ -163,9 +139,8 @@ record(longin, "$(P):Cpu:System")
   field(HSV, "MINOR")
   field(HIGH, "50")
   field(HIHI, "90")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuSystem.0 INTEGER: 100 i")
   info (autosaveFields, "HIGH HIHI") 
 }
@@ -174,9 +149,8 @@ record(longin, "$(P):CpuRaw:Idle")
 {
   field(DESC, "No of ticks spent idle.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawIdle.0 Counter32: 100 i")
 }
 
@@ -190,9 +164,8 @@ record(longin, "$(P):Cpu:Idle")
   field(LOW, "50")
   field(LOLO, "5")
   field(HYST, "2")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuIdle.0 INTEGER: 100 i")
   info (autosaveFields, "LOW LOLO") 
 }
@@ -201,9 +174,8 @@ record(longin, "$(P):CpuRaw:Wait")
 {
   field(DESC, "No of ticks spent waiting for IO.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawWait.0 Counter32: 100 i")
 }
 
@@ -211,9 +183,8 @@ record(longin, "$(P):CpuRaw:Kernel")
 {
   field(DESC, "Time spent processing kernel-level code.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawKernel.0 Counter32: 100 i")
 }
 
@@ -221,9 +192,8 @@ record(longin, "$(P):CpuRaw:Interrupt")
 {
   field(DESC, "Time spent processing hrdwr interrupts.")
   field(EGU, "ticks")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)ssCpuRawInterrupt.0 Counter32: 100 i")
 }
 
@@ -231,8 +201,7 @@ record(longin, "$(P):Memory:TotalSwap")
 {
   field(DESC, "The swap space configured for this host.")
   field(EGU, "kB")
-  field(SCAN, "10 second")
-  field(SDIS, "$(P):SNMP:Disable")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
   field(INP, "@$(H) $(PASSWD) %(D)memTotalSwap.0 INTEGER: 100 i")
 }
@@ -246,9 +215,8 @@ record(longin, "$(P):Memory:AvailSwap")
   field(LOW, "1024")
   field(LOLO, "512")
   field(HYST, "32")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)memAvailSwap.0 INTEGER: 100 i")
   info (autosaveFields, "LOW LOLO") 
 }
@@ -257,9 +225,8 @@ record(longin, "$(P):Memory:TotalReal")
 {
   field(DESC, "The real/physical memory installed.")
   field(EGU, "kB")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)memTotalReal.0 INTEGER: 100 i")
 }
 
@@ -267,9 +234,8 @@ record(longin, "$(P):Memory:AvailReal")
 {
   field(DESC, "The real/physical mem. currently unused.")
   field(EGU, "kB")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)memAvailReal.0 INTEGER: 100 i")
 }
 
@@ -277,9 +243,8 @@ record(longin, "$(P):Memory:TotalFree")
 {
   field(DESC, "The total memory available.")
   field(EGU, "kB")
-  field(SCAN, "10 second")
+  field(SCAN, "$(SCAN)")
   field(DTYP, "Snmp")
-  field(SDIS, "$(P):SNMP:Disable")
   field(INP, "@$(H) $(PASSWD) %(D)memTotalFree.0 INTEGER: 100 i")
 }
 

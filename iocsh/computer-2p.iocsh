@@ -12,8 +12,11 @@
 #- >> Optional
 #- CH1     - SNMP variable channel (default 1)
 #- CH2     - SNMP variable channel (default 2)
+#- SCAN	   - Default "Passive"
+#- PASSIVEPOLLMSECS - Default 2000
 
 devSnmpSetSnmpVersion($(IP_ADDR),SNMP_VERSION_2c)
-dbLoadRecords("diskTable.template","P=$(P),PART=$(PART1),PASSWD=freia_secret,H=$(IP_ADDR),CHAN=$(CH1=1),HI=85,HH=95")
-dbLoadRecords("diskTable.template","P=$(P),PART=$(PART2),PASSWD=freia_secret,H=$(IP_ADDR),CHAN=$(CH2=2),HI=85,HH=95")
-dbLoadRecords("hostSuperv.template","P=$(P),PASSWD=freia_secret,H=$(IP_ADDR)")
+devSnmpSetParam(PassivePollMSec,$(PASSIVEPOLLMSECS=2000))
+dbLoadRecords("diskTable.template","P=$(P),PART=$(PART1),PASSWD=freia_secret,H=$(IP_ADDR),CHAN=$(CH1=1),HI=85,HH=95,SCAN=$(SCAN=Passive)")
+dbLoadRecords("diskTable.template","P=$(P),PART=$(PART2),PASSWD=freia_secret,H=$(IP_ADDR),CHAN=$(CH2=2),HI=85,HH=95,SCAN=$(SCAN=Passive)")
+dbLoadRecords("hostSuperv.template","P=$(P),PASSWD=freia_secret,H=$(IP_ADDR),SCAN=$(SCAN=Passive)")

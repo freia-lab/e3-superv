@@ -158,10 +158,10 @@
         </deselected_color>
       </tab>
       <tab>
-        <name>nuc-04</name>
+        <name>phoebus-srv1</name>
         <file>server_2partitions.bob</file>
         <macros>
-          <P>Ctrl-nuc04</P>
+          <P>Ctrl-phoebusSrv1</P>
         </macros>
         <group_name></group_name>
         <selected_color>
